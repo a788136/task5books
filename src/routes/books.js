@@ -22,7 +22,7 @@ function sendError(res, code, message) {
 }
 
 // GET /api/books
-router.get('/', (req, res) => {
+router.get('/', async (req, res) => {
   try {
     const {
       region = 'en-US',
@@ -44,7 +44,8 @@ router.get('/', (req, res) => {
     const err = validateBooksParams(params);
     if (err) return sendError(res, 400, err);
 
-    const books = generateBooks({
+    // !!! Теперь асинхронно !!!
+    const books = await generateBooks({
       ...params,
       seed,
     });
@@ -57,7 +58,7 @@ router.get('/', (req, res) => {
 });
 
 // GET /api/books/csv
-router.get('/csv', (req, res) => {
+router.get('/csv', async (req, res) => {
   try {
     const {
       region = 'en-US',
@@ -79,7 +80,8 @@ router.get('/csv', (req, res) => {
     const err = validateBooksParams(params);
     if (err) return sendError(res, 400, err);
 
-    const books = generateBooks({
+    // !!! Теперь асинхронно !!!
+    const books = await generateBooks({
       ...params,
       seed,
     });
