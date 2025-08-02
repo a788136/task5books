@@ -1,7 +1,10 @@
 const { Translate } = require('@google-cloud/translate').v2;
 
-// Лучше через GOOGLE_APPLICATION_CREDENTIALS, но можно напрямую:
-const translate = new Translate({ key: 'AIzaSyDbNX37o7UpEAhryEorx18K3D154Vprve8' });
+// Лучше всего использовать dotenv:
+require('dotenv').config();
+
+const apiKey = process.env.GOOGLE_TRANSLATE_API_KEY;
+const translate = new Translate({ key: apiKey });
 
 async function translateText(text, target = 'ru') {
   if (!text) return '';
@@ -10,7 +13,7 @@ async function translateText(text, target = 'ru') {
     return result;
   } catch (err) {
     console.error('Translate error:', err);
-    return text; // на случай ошибки вернём оригинал
+    return text;
   }
 }
 
